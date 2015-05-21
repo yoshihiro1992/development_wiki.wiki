@@ -1,7 +1,7 @@
 # Git on terminal
 ## Hub
 hubコマンドは、Chris Wanstrathを中心に開発されているソフトウェア
-
+* [Hub](https://github.com/github/hub)
 ### Initial setting
 Homebrewなら
 ```
@@ -79,6 +79,18 @@ $ git merge upstream/master  # ローカルでmasterブランチにいること
 ```
 
 ### ForkせずにブランチからPull Requestを送る
+```
+$ git clone <url>
+     or
+$ git pull 
+$ git checkout -b <branch_name>
+$ git push -u origin <branch_name>
+     略~新機能実装~
+$ git commit -am "<commit_name>"
+$ git push
+$ git pull-request
+```
+
 
 ### hub pull-request
 hub pull-requestコマンドは、Pull Requestを作成する機能を提供します。GitHubの画面を操作せずともPull Requestを作成できます。
