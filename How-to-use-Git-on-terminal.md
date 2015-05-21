@@ -111,10 +111,12 @@ topic-branchは定期的にpushする(コードのバックアップにもなり
 ### Github Flowの開発環境
 - 継続的インテグレーション
  - Jenkins
- - Travis CI
+ - [Travis CI](https://travis-ci.org/)
 - デプロイ作業は完全自動化
  - Capistrano
  - Fabric
 
+参考
+- [Travis CIを使ってみた: GitHubのレポジトリにバッジを貼りたかったから](http://rcmdnk.github.io/blog/2014/09/08/computer-github-travis/)
 ワークフローを実践するためには、  
 全員がテストコードをきちんと書き、テストの自動化を徹底する。テストコードのメンテナンスも重要。
