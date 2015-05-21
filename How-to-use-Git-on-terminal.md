@@ -129,6 +129,6 @@ topic-branchは定期的にpushする(コードのバックアップにもなり
  - Fabric
 
 参考
-- [Travis CIを使ってみた: GitHubのレポジトリにバッジを貼りたかったから](http://rcmdnk.github.io/blog/2014/09/08/computer-github-travis/)
+- [Travis CIを使ってみた: GitHubのレポジトリにバッジを貼りたかったから](http://rcmdnk.github.io/blog/2014/09/08/computer-github-travis/)  
 ワークフローを実践するためには、  
 全員がテストコードをきちんと書き、テストの自動化を徹底する。テストコードのメンテナンスも重要。
