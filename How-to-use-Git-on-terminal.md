@@ -1,0 +1,93 @@
+# Git on terminal
+## Hub
+hubコマンドは、Chris Wanstrathを中心に開発されているソフトウェア
+
+### Initial setting
+Homebrewなら
+```
+brew install hub
+```
+その他の環境
+```
+curl “http://hub.github.com/standalone -sLo ~/bin/hub”
+```
+```
+chmod +x ~/bin/hub
+```
+bashの場合
+```
+echo 'export PATH="~/bin:$PATH"' >> ~/.bash_profile
+```
+```
+eval "$(hub alias -s)"      # bash
+```
+
+zshの場合
+
+下記のような .zshrcでaliasを指定:
+```.zshrc
+if which hub >/dev/null 2>&1; then
+  alias git='hub'
+  compdef hub=git
+fi
+alias git='hub'
+```
+その後、読み込み:
+```
+exec zsh
+```
+
+### 参考
+- [hub コマンドで zsh の補完を利用する](http://superbrothers.hatenablog.com/entry/2012/07/04/223451)
+- [githubのhubコマンドを補完するzsh補完関数を作ってみた](http://blog.glidenote.com/blog/2012/02/25/hub-zsh-completion/)
+- [hubコマンドを利用&&プロンプトにgitのブランチ等を表示している人向けのzsh高速化](http://qiita.com/yaotti/items/0af5d50f4f52d22a46fe)
+- [GitHubユーザーのためのhubコマンド](http://qiita.com/yaotti/items/a4a7f3f9a38d7d3415e3)
+
+## git 
+Pull Requestを送る場合
+```
+$ git clone ~~~
+$ git branch -a
+$ git checkout -b <topic_branch> <今のbranch>
+$ git branch -a
+$ vim ~~~
+$ git add ~~
+$ git commit -m ""
+$ git push origin <topic_branch>
+$ git branch -a
+```
+その後、Browserに行き、githubのブランチをpushしたtopic_branchに切り替える。  
+相手にPull Requestを送るための差分に間違いがなければ、「Create Pull Request」をクリックしてください。表示されたフォームにPull Requestを取り込んでもらうためのコメントを記載します
+(参考) 
+- [GitHub「完璧なプルリクの書き方を教えるぜ」](http://qiita.com/umanoda/items/93aec41213f8e3ce14c8)
+- [How to write the perfect pull request](https://github.com/blog/1943-how-to-write-the-perfect-pull-request)
+
+### 開発途中でPull Requestを送る
+#### 開発中のPull Requestはタイトルの先頭に[WIP]と付ける。
+Pull Requestは、ソフトウェアの設計や実装について論議を始めるとても良いきっかけになる
+GitHubでは、Pull Requestを早い段階から作成することによって、レビュアからフィードバックを得て、設計や実装の意識を合わせていき、少しずつ品質の高いコードを書き上げていくことができます。
+ある程度イメージできる簡単なコードを書いてPull Requestを作成することによって、機能自体は開発が途中の状態でも、まわりの人からフィードバックを受け取ることができます。より内容をわかりやすく伝えるため**Pull Requestにタスクリスト**を記載すると、何の実装が終わっていてこれからどうするつもりなのかがわかるためレビュアにとって有益ですし、自分の備忘録としても使えます。
+
+送ったPull Requestのブランチにコミットを追加していけば、そのコミットは送信済みのPull Requestに自動的に追加されていきます。
+そして覚えておいていただきたいのは、**Pull Requestに関係のない変更を加えないこと**です。関係のない作業はほかのブランチで行いましょう。  
+
+#### リポジトリのメンテナンス
+```
+$ git remote add upstream <url>
+$ git fetch upstream
+$ git merge upstream/master  # ローカルでmasterブランチにいること
+```
+
+### ForkせずにブランチからPull Requestを送る
+
+### hub pull-request
+hub pull-requestコマンドは、Pull Requestを作成する機能を提供します。GitHubの画面を操作せずともPull Requestを作成できます。
+```
+$ hub pull-request -b github-book:master -h hirocaster:index5-draft
+```
+これはhirocasterのindex5-draftブランチからgithub-bookのmasterブランチへPull Requestを作成するコマンドです。コマンドを実行するとエディタが起動します。そこに通常のPull Requestと同様に記述してください。1行目がPull Requestのタイトルになります。1行あけて3行目からがPull Requestの本文となります。
+もしindex5-draftの作業はすでに作成されているIssue#123の作業であったとするならば、IssueをそのままPull Requestにすることが可能です。この場合は、
+```
+$ hub pull-request -i 123 -b github-book:master -h hirocaster:index5-draft
+```
+のようにして-iオプションを付けて、Issueの番号を付加してください。このIssueをそのままPull Requestにするという操作はWebからは現在できないので、覚えておくと便利です。
