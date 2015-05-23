@@ -4,7 +4,7 @@
 
 
 ## プルリクへのコメント
-- プルリクエストには目的を記入します
+プルリクエストには目的を記入します
  * `This is a spike to explore…`
   * これは〜を調べてみるためのプロトタイプです
  * `This simplifies the display of…`
