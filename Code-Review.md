@@ -38,15 +38,16 @@
 -  :thumbsup: や「マージします」のようなコメントと共にプルリクエストを承認してください
 
 ## コメントの形式
-
-Style Comments
-
-Reviewers should comment on missed style guidelines. Example comment:
-
+レビュアーはコードが[コード規約](https://github.com/thoughtbot/guides/blob/master/style)からずれている場合は、コメントすべきです。  
+例えば:
+```
 [Style](../style):
 
 > Order resourceful routes alphabetically by name.
-An example response to style comments:
-
+```
+コメントへの返事の例:
+```
 Whoops. Good catch, thanks. Fixed in a4994ec.
-If you disagree with a guideline, open an issue on the guides repo rather than debating it within the code review. In the meantime, apply the guideline.
+```
+もしあなたがガイドラインと異なる意見を持っていれば、コードレビューの中で議論するよりむしろ、ガイドラインのレポジトリにイシューを投げましょう。
+その間はガイドラインを適用してください。
