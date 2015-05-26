@@ -1,8 +1,10 @@
 # Git on terminal
 ## Hub
 hubコマンドは、Chris Wanstrathを中心に開発されているソフトウェア
-* [Hub](https://github.com/github/hub)
+* [Hub](https://github.com/github/hub)  
+
 ### Initial setting
+
 Homebrewなら
 ```
 brew install hub
