@@ -17,3 +17,6 @@ Ruby on Rails チュートリアルをやる
 Ruby on Rails の入門ドキュメントとして有名な Ruby on Rails チュートリアルをやりましょう。
 
 http://railstutorial.jp/
+
+like a bokete
+https://boiling-crag-8453.herokuapp.com/
